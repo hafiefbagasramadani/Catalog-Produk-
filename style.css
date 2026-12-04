@@ -1,0 +1,518 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background-color: #81c784;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: white;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color:black;
+}
+
+.brand span {
+  font-weight: 500;
+  color:white;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  flex-basis: 100%; /* HP: menu turun ke baris sendiri di bawah logo */
+}
+
+.menu a {
+  padding: 8px 16px;
+  color: #14532d;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Main ---------- */
+main {
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.btn {
+  display: inline-block;
+  background: #81c784;
+  padding: 18px 50px;
+  color: #14532d;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+  font-size: 1.3rem;
+}
+
+.btn:hover {
+  background: #66bb6a;
+}
+
+/* ---------- Menu ---------- */
+.pilihan_menu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  scroll-margin-top: 110px;
+}
+
+.pilihan_menu h2 {
+  text-align: center;
+  color: #14532d;
+  margin-bottom: 8px;
+}
+
+.kategori {
+  color: #14532d;
+  margin: 24px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #81c784;
+}
+
+/* Kartu: grid responsif, rata tengah
+   - HP: 2 kolom sama lebar
+   - Tablet & desktop: lebar kartu tetap (maks 280px), jumlah kolom otomatis,
+     kartu berada di tengah sehingga tidak ada ruang kosong di sisi kanan */
+.bagian_menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 0 16px;
+  align-items: stretch;
+}
+
+.kartu {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: white;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  text-align: left;
+}
+
+.kartu img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #eef5ee;
+}
+
+.kartu h4 {
+  font-size: 1rem;
+  color: #14532d;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.keranjang {
+  width: 100%;
+  margin-top: auto; /* tombol selalu sejajar di bawah kartu */
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #81c784;
+  color: #14532d;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.keranjang:hover {
+  background: #66bb6a;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  header {
+    justify-content: flex-start;
+    padding: 12px 24px;
+  }
+
+  .menu {
+    flex-basis: auto;
+    margin-left: auto; /* menu di kanan, logo + brand di kiri */
+    gap: 8px;
+  }
+
+  .pilihan_menu {
+    padding: 56px 24px;
+  }
+
+  .bagian_menu {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .kartu {
+    padding: 16px;
+  }
+
+  .kartu h4 {
+    font-size: 1.15rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .pilihan_menu {
+    padding: 64px 32px;
+  }
+
+  .bagian_menu {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .kartu {
+    padding: 18px;
+  }
+}
+
+/* ---------- Detail produk (pop-up) ---------- */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 40;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal.tampil {
+  display: flex;
+}
+
+.modal-isi {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.modal-isi img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-isi h3 {
+  color: #14532d;
+  margin-bottom: 8px;
+}
+
+.modal-isi p {
+  color: #333;
+  line-height: 1.6;
+}
+
+.tutup-detail {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #14532d;
+  cursor: pointer;
+}
+
+.isi-harga {
+  display: none;
+}
+
+.judul-harga {
+  color: #14532d;
+  margin: 16px 0 4px;
+}
+
+#detail-harga {
+  list-style: none;
+}
+
+#detail-harga li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #dcebdc;
+  color: #14532d;
+}
+
+/* ---------- Kontak ---------- */
+.pilihan_kontak {
+  background-color: #e8f5e9;
+  text-align: center;
+  padding: 48px 16px;
+  scroll-margin-top: 110px;
+}
+
+.pilihan_kontak h2 {
+  color: #14532d;
+  margin-bottom: 12px;
+}
+
+.pilihan_kontak p {
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.pilihan_kontak .nomor-wa {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: #14532d;
+}
+
+.pesan-box {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pesan-box label {
+  color: #14532d;
+  font-weight: 600;
+}
+.pesan-box input {
+  padding: 10px 12px;
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.tombol-pesan {
+  display: block;
+  text-align: center;
+  background: #25d366;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+}
+.tombol-pesan:hover {
+  background: #1ebe5b;
+}
+.pilihan_kontak .info-kontak {
+  margin-bottom: 20px;
+}
+
+.pilihan_kontak .info-kontak p {
+  margin-bottom: 8px;
+}
+
+.pilihan_kontak .info-kontak a {
+  color: #14532d;
+  font-weight: 600;
+}
+
+/* ---------- Tiap section full satu layar ---------- */
+:root {
+  --tinggi-header: 110px; /* HP: logo + menu bertumpuk */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --tinggi-header: 64px; /* tablet & desktop: satu baris */
+  }
+}
+
+.pilihan_home,
+.pilihan_menu,
+.pilihan_kontak {
+  /* satu layar penuh, tapi dibatasi supaya tidak melar di layar tinggi / mode desktop di HP */
+  min-height: min(calc(100vh - var(--tinggi-header)), 700px);
+  min-height: min(calc(100svh - var(--tinggi-header)), 700px);
+  scroll-margin-top: var(--tinggi-header);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pilihan_menu {
+  width: 100%;
+}
+
+.pilihan_menu .bagian_menu {
+  width: 100%;
+}
+
+.pilihan_menu .kategori {
+  width: 100%;
+}
+
+
+/* ---------- Home: teks kiri, logo bulat kanan (semua ukuran layar) ---------- */
+.pilihan_home {
+  background: #14532d;
+  padding: 32px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
+}
+
+.home-isi {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto; /* kiri: teks, kanan: logo */
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.home-teks {
+  min-width: 0;
+}
+
+.home-logo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.home-logo img {
+  display: block;
+  width: clamp(96px, 28vw, 360px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pilihan_home h1 {
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.pilihan_home .tagline {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c8e6c9;
+  margin-bottom: 12px;
+}
+
+.pilihan_home p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #e8f5e9;
+  margin-bottom: 18px;
+}
+
+.pilihan_home .btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .pilihan_home {
+    padding: 56px 32px;
+  }
+
+  .home-isi {
+    gap: 40px;
+  }
+
+  .pilihan_home h1 {
+    font-size: 2.6rem;
+  }
+
+  .pilihan_home .tagline {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+
+  .pilihan_home p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .pilihan_home .btn {
+    padding: 16px 40px;
+    font-size: 1.2rem;
+  }
+
+  .home-teks {
+    max-width: 560px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .home-isi {
+    gap: 80px;
+  }
+
+  .home-logo {
+    justify-content: center;
+  }
+
+  .pilihan_home h1 {
+    font-size: 3.2rem;
+  }
+}

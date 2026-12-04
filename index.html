@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="Pinsta.jpg" alt="Logo">
+    </div>
+    <div class="brand">
+      PIN<span>STA</span>
+    </div>
+    <nav class="menu">
+      <a href="#home">Home</a>
+      <a href="#menu">List Produk</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="pilihan_home">
+      <div class="home-isi">
+        <div class="home-teks">
+          <h1>PINSTA</h1>
+          <p class="tagline">Pin tawa bawa cerita</p>
+          <p>Perkembangan tren di kalangan anak muda membuat kami memilih membuka usaha pin dan sticker custom. Melalui Pinsta, kami ingin memberikan kesempatan kepada pembeli untuk menuangkan imajinasi dan kreativitas mereka ke dalam desain yang dapat dijadikan pin atau sticker. Dengan begitu, mereka bisa memiliki aksesoris yang unik dan sesuai dengan keinginan mereka.</p>
+          <a href="#menu" class="btn">List Produk</a>
+        </div>
+        <div class="home-logo">
+          <img src="Pinsta.jpg" alt="Logo Pinsta">
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="pilihan_menu">
+      <h2>List Produk</h2>
+
+      <h3 class="kategori">Stiker</h3>
+      <div class="bagian_menu">
+        <div class="kartu" data-deskripsi="Sticker custom bergambar Bontak. Bisa ditempel di laptop, botol minum, helm, dan barang lainnya.">
+          <img src="Bontak.jpg" alt="Sticker Bontak">
+          <h4>Sticker Bontak</h4>
+          <button class="keranjang">Detail</button>
+          <ul class="isi-harga">
+            <li><span>1-5 pcs</span><strong>Rp 2.000/pcs</strong></li>
+            <li><span>6-12 pcs</span><strong>Rp 1.500/pcs</strong></li>
+            <li><span>13 pcs ke atas</span><strong>Rp 1.000/pcs</strong></li>
+          </ul>
+        </div>
+        <div class="kartu" data-deskripsi="Sticker craft custom dengan desain warna-warni. Cocok untuk dekorasi buku, jurnal, dan aksesoris.">
+          <img src="craft.jpg" alt="Sticker Craft">
+          <h4>Sticker craft</h4>
+          <button class="keranjang">Detail</button>
+          <ul class="isi-harga">
+            <li><span>1-5 pcs</span><strong>Rp 2.000/pcs</strong></li>
+            <li><span>6-12 pcs</span><strong>Rp 1.500/pcs</strong></li>
+            <li><span>13 pcs ke atas</span><strong>Rp 1.000/pcs</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="kategori">Pin</h3>
+      <div class="bagian_menu">
+        <div class="kartu" data-deskripsi="Pin custom ukuran 4,4 cm. Desain bisa sesuai imajinasimu, cocok dipasang di tas, topi, atau jaket.">
+          <img src="4.4cm .png" alt="Pin 4.4cm">
+          <h4>Pin 4,4cm</h4>
+          <button class="keranjang">Detail</button>
+          <ul class="isi-harga">
+            <li><span>1-5 pcs</span><strong>Rp 8.000/pcs</strong></li>
+            <li><span>6-10 pcs</span><strong>Rp 7.000/pcs</strong></li>
+            <li><span>11 pcs ke atas</span><strong>Rp 6.000/pcs</strong></li>
+          </ul>
+        </div>
+        <div class="kartu" data-deskripsi="Pin custom ukuran 5,8 cm. Ukuran lebih besar sehingga desain terlihat lebih jelas.">
+          <img src="5.8cm .png" alt="Pin 5,8cm">
+          <h4>Pin 5,8cm</h4>
+          <button class="keranjang">Detail</button>
+          <ul class="isi-harga">
+            <li><span>1-5 pcs</span><strong>Rp 10.000/pcs</strong></li>
+            <li><span>6-10 pcs</span><strong>Rp 8.000/pcs</strong></li>
+            <li><span>11 pcs ke atas</span><strong>Rp 7.000/pcs</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="kontak" class="pilihan_kontak">
+      <h2>Hubungi Kami</h2>
+      <p>Ada pertanyaan atau ingin memesan pin dan stiker custom? Jangan ragu untuk menghubungi kami.</p>
+      <div class="info-kontak">
+        <p><strong>Alamat:</strong> Jl. Tukad Citarum No.44, Dauh Puri Klod, Denpasar Selatan, Kota Denpasar, Bali 80234</p>
+        <p><strong>Email:</strong> <a href="mailto:hafiefbagasramadani@gmail.com">hafiefbagasramadani@gmail.com</a></p>
+      </div>
+      <a href="https://wa.me/6288994148254?text=Halo%20Pinsta%2C%20saya%20mau%20pesan" class="btn" target="_blank" rel="noopener">Chat via WhatsApp</a>
+      <p class="nomor-wa">WhatsApp: 0889-9414-8254</p>
+    </section>
+  </main>
+
+  <div id="modal-detail" class="modal">
+    <div class="modal-isi">
+      <button id="tutup-detail" class="tutup-detail">&times;</button>
+      <img id="detail-gambar" src="" alt="">
+      <h3 id="detail-nama"></h3>
+      <p id="detail-deskripsi"></p>
+      <h4 class="judul-harga">Harga</h4>
+      <ul id="detail-harga"></ul>
+      <div class="pesan-box">
+        <label for="detail-jumlah">Jumlah (pcs)</label>
+        <input type="number" id="detail-jumlah" min="1" value="1">
+        <a id="tombol-pesan" class="tombol-pesan" href="#" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
